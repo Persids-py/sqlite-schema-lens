@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sqlite-schema-lens"
+version = "0.1.0"
+description = "A dependency-free CLI for documenting and comparing SQLite database schemas."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Open Source Contributors" }
+]
+keywords = ["sqlite", "database", "schema", "documentation", "mermaid", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Database",
+  "Topic :: Documentation",
+  "Topic :: Software Development :: Quality Assurance"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Persids-py/sqlite-schema-lens"
+Issues = "https://github.com/Persids-py/sqlite-schema-lens/issues"
+
+[project.scripts]
+schema-lens = "sqlite_schema_lens.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sqlite_schema_lens"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
